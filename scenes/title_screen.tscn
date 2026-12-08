@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dkf306ut8dt6u"]
+
+[ext_resource type="Script" uid="uid://db7ulgeqah2mq" path="res://scripts/title_screen.gd" id="1_e54dn"]
+[ext_resource type="Texture2D" uid="uid://c26vdg2i1i16g" path="res://assets/sprites/The Great Royal Escape.png" id="1_fgkus"]
+[ext_resource type="Texture2D" uid="uid://rbxikjun6wty" path="res://assets/sprites/play_unselected.png" id="2_dc4i4"]
+[ext_resource type="Texture2D" uid="uid://lttpbpmf0dh3" path="res://assets/sprites/play_selected.png" id="3_e54dn"]
+[ext_resource type="Texture2D" uid="uid://vg3ixjwunphx" path="res://assets/sprites/quit_unselected.png" id="4_3yumr"]
+[ext_resource type="Texture2D" uid="uid://jujkbbixstcd" path="res://assets/sprites/quit_selected.png" id="5_cs5ya"]
+
+[node name="TitleScreen" type="Control" unique_id=1359309879]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_e54dn")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=398582240]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_fgkus")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=392308152]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 847.0
+offset_right = 1212.0
+offset_bottom = 1230.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_dc4i4")
+texture_focused = ExtResource("3_e54dn")
+
+[node name="QuitButton" type="TextureButton" parent="." unique_id=789237901]
+layout_mode = 0
+offset_left = 772.0
+offset_top = 870.0
+offset_right = 1763.0
+offset_bottom = 1253.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_3yumr")
+texture_focused = ExtResource("5_cs5ya")
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

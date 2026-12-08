@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b7ohan00d3rps"]
+
+[ext_resource type="Script" uid="uid://bd51g65uugtxo" path="res://scripts/game_over_retry.gd" id="1_dq6bo"]
+[ext_resource type="Texture2D" uid="uid://dgo1rqlxscnpi" path="res://assets/sprites/retry_unselected.png" id="1_e5ty8"]
+[ext_resource type="Texture2D" uid="uid://cjckx2t5g47qg" path="res://assets/sprites/retry_selected.png" id="2_dq6bo"]
+[ext_resource type="Texture2D" uid="uid://dsnybpawg3urb" path="res://assets/sprites/Game Over Retry.png" id="2_id6rm"]
+[ext_resource type="Texture2D" uid="uid://vg3ixjwunphx" path="res://assets/sprites/quit_unselected.png" id="3_id6rm"]
+[ext_resource type="Texture2D" uid="uid://jujkbbixstcd" path="res://assets/sprites/quit_selected.png" id="4_vcuod"]
+
+[node name="GameOverRetry" type="Control" unique_id=1285347885]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dq6bo")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2045678393]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_id6rm")
+
+[node name="RetryButton" type="TextureButton" parent="." unique_id=70317882]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 785.0
+offset_right = 1350.0
+offset_bottom = 1446.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_e5ty8")
+texture_focused = ExtResource("2_dq6bo")
+
+[node name="QuitButton" type="TextureButton" parent="." unique_id=1641493829]
+layout_mode = 0
+offset_left = 1080.0
+offset_top = 876.0
+offset_right = 2071.0
+offset_bottom = 1259.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_id6rm")
+texture_focused = ExtResource("4_vcuod")
+
+[connection signal="pressed" from="RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

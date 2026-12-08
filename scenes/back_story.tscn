@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c5sufbc8i1qsn"]
+
+[ext_resource type="FontFile" uid="uid://dmhqyq6okg2t" path="res://assets/fonts/PixelOperator8.ttf" id="1_grnp5"]
+[ext_resource type="Script" uid="uid://xy7sinpf6lfw" path="res://scripts/back_story.gd" id="1_xeo0g"]
+
+[sub_resource type="Animation" id="Animation_xeo0g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(153, 1144)]
+}
+
+[sub_resource type="Animation" id="Animation_f65ik"]
+resource_name = "scroll"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 18.129768, 19.991022),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(153, 1144), Vector2(153, -1240), Vector2(153, -1240)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b11ki"]
+_data = {
+&"RESET": SubResource("Animation_xeo0g"),
+&"scroll": SubResource("Animation_f65ik")
+}
+
+[node name="BackStory" type="Node2D" unique_id=1620460835]
+script = ExtResource("1_xeo0g")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1047288647]
+offset_right = 1942.0
+offset_bottom = 1084.0
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1010733641]
+offset_left = 153.0
+offset_top = 1144.0
+offset_right = 1860.0
+offset_bottom = 2449.7913
+theme_override_constants/line_separation = 32
+theme_override_fonts/normal_font = ExtResource("1_grnp5")
+theme_override_font_sizes/normal_font_size = 80
+text = "Meet Kevin, a knight with springs for legs and the attention span of a turnip. Meet Calum, a king who moves like he is allergic to exercise. Together, they must escape the castle of the evil Slime Empire, where the slimes are gooey, relentless, and frankly quite rude."
+fit_content = true
+scroll_active = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="RichTextLabel" unique_id=381458492]
+libraries/ = SubResource("AnimationLibrary_b11ki")
+autoplay = &"scroll"
+
+[connection signal="animation_finished" from="RichTextLabel/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

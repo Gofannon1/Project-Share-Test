@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c8ndkxn1sj82q"]
+
+[ext_resource type="Script" uid="uid://bskmostsn0rls" path="res://scripts/level_transition.gd" id="1_g1ell"]
+
+[node name="LevelTransition" type="CanvasLayer" unique_id=1985063331]
+layer = 100
+script = ExtResource("1_g1ell")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=690199864]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)

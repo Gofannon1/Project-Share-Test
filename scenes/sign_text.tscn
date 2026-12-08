@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bc2vgnfd4lxu4"]
+
+[ext_resource type="Script" uid="uid://b8grrktsm86a7" path="res://scripts/sign_text.gd" id="1_mu5m6"]
+[ext_resource type="FontFile" uid="uid://dmhqyq6okg2t" path="res://assets/fonts/PixelOperator8.ttf" id="2_s52f3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pf10h"]
+
+[node name="SignText" type="Area2D" unique_id=159430311]
+collision_mask = 2
+script = ExtResource("1_mu5m6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=29472380]
+shape = SubResource("RectangleShape2D_pf10h")
+
+[node name="Message" type="Label" parent="." unique_id=764732937]
+offset_left = -31.0
+offset_top = -30.0
+offset_right = 31.0
+offset_bottom = -7.0
+theme_override_fonts/font = ExtResource("2_s52f3")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

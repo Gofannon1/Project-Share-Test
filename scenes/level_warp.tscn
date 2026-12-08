@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dwg1hjs43jdpv"]
+
+[ext_resource type="Texture2D" uid="uid://1w8m7pg5xwbr" path="res://assets/sprites/Level Warp.png" id="1_32x8n"]
+[ext_resource type="Script" uid="uid://cg6v07ytyf5wc" path="res://scripts/level_warp.gd" id="1_gqtva"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqtva"]
+atlas = ExtResource("1_32x8n")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aneh4"]
+atlas = ExtResource("1_32x8n")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jb6sp"]
+atlas = ExtResource("1_32x8n")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_677n6"]
+atlas = ExtResource("1_32x8n")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6tq0k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqtva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aneh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jb6sp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_677n6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_32x8n"]
+radius = 16.03122
+
+[node name="LevelWarp" type="Area2D" unique_id=357789322]
+collision_mask = 2
+script = ExtResource("1_gqtva")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1584510963]
+sprite_frames = SubResource("SpriteFrames_6tq0k")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703502147]
+shape = SubResource("CircleShape2D_32x8n")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
