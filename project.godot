@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="The Great Royal Escape = Scrolling Text"
-run/main_scene="uid://djfrsoiw5kimf"
+run/main_scene="uid://dkf306ut8dt6u"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
